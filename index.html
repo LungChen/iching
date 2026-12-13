@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>數字卦速查</title>
+<title>易經</title>
 <meta name="claude:search" content="數字卦查詢工具：在一個輸入框依序輸入三個三位數（或按隨機三數自動產生），數字會以動畫移到下、中、上三個位置，前兩個除以八得下卦與上卦，第三個除以六得動爻，結果畫出六爻卦象並可切換卦辭、爻辭、彖傳、象傳、說卦傳與變卦。另有六十四卦卦名次序歌頁，點卦名展開該卦經傳。像一本可互動的易經速查手冊，又稱梅花易數、報數起卦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,7 +153,10 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .mini i b{flex:1;background:var(--ink);border-radius:1px}
 .mini i.mv b{background:var(--red)}
 .card{display:grid;gap:10px}
-.card .nm{font-size:28px;font-weight:900;line-height:1.1}
+.card .nm{font-size:clamp(18px,calc((100vw - 2 * max(5vw,16px) - 18px) / 2 / 4.6),28px);font-weight:900;line-height:1.15}
+/* 「本卦／變卦」標籤自成一行，卦名（最多四字）固定一行 */
+.card .nm .lab{display:block;font-size:15px;font-weight:700;color:var(--mute);letter-spacing:.1em;margin-bottom:2px}
+.card .nm .gn{display:block;white-space:nowrap}
 .card .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .note{color:var(--mute);font-size:14px;margin-top:18px}
 /* 卦序歌 */
@@ -168,8 +171,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .tg i b{flex:1;background:var(--ink);border-radius:1px}
 .qx .ph{font-size:clamp(24px,3.4vw,30px);font-weight:900;line-height:1.2;letter-spacing:.06em}
 .qx .ph small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:4px}
-@media(max-width:380px){.qx .it{gap:10px;padding:12px 10px}.tg{width:46px}}
-.verse{font-size:clamp(22px,3.4vw,28px);line-height:2;margin:0;padding:4px 0;border-bottom:1px solid var(--rule)}
+/* 窄螢幕：卦畫縮小，三字句依卡片寬度縮字，保持一行 */
+@media(max-width:760px){.qx{gap:12px}.qx .it{gap:10px;padding:14px 12px}.tg{width:40px;gap:6px}.tg i{height:10px}
+ .qx .ph{white-space:nowrap;letter-spacing:.02em;font-size:clamp(15px,calc(((100vw - 2 * max(5vw,16px) - 12px) / 2 - 28px - 40px - 10px) / 3.4),30px)}}
+/* 每句 16 字（含標點）固定一行：字級隨內容寬度縮小，桌機最大 28px */
+.verse{font-size:clamp(14px,calc((100vw - 2 * max(5vw,16px) - 24px) / 16.5),28px);white-space:nowrap;line-height:2;margin:0;padding:4px 0;border-bottom:1px solid var(--rule)}
 .verse span{color:var(--mute)}
 .nm-btn{font:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:0 1px;border-bottom:2px solid var(--rule);cursor:pointer;line-height:1.3}
 .nm-btn[aria-expanded=true]{color:var(--red);border-bottom-color:var(--red)}
@@ -214,8 +220,8 @@ footer #thx li b{color:var(--ink);font-weight:700}
 <body>
 <header class="band">
  <div class="wrap">
-  <div class="top"><h1>數字卦速查</h1>
-   <nav aria-label="頁面"><a href="#cast" id="nav-cast">起卦</a><a href="#xiang" id="nav-xiang">取象歌</a><a href="#song" id="nav-song">卦序歌</a></nav></div>
+  <div class="top"><h1>易經</h1>
+   <nav aria-label="頁面"><a href="#cast" id="nav-cast">起卦速查</a><a href="#xiang" id="nav-xiang">取象歌</a><a href="#song" id="nav-song">卦序歌</a></nav></div>
   <div id="cast-top">
    <p class="sub">輸入三個 100 到 999 的數。第一個落在最下面得下卦，第二個在中間得上卦，第三個在最上面得動爻。</p>
    <div class="stage">
@@ -360,8 +366,8 @@ function paneContent(g,pos,tab,res){
  if(tab==='bian'&&res){const b=res.bian,y=g.yao[pos-1];
   return[h('h2',{},'變卦'),h('p',{class:'note',style:'margin-top:0'},'本卦第'+cnum(pos)+'爻（'+y.label+'）'+(y.yin_yang==='陽'?'陽變陰':'陰變陽')+'。'),
    h('div',{class:'bian'},
-    h('div',{class:'card'},mini(g.lines,pos),h('div',{class:'nm'},'本卦 '+fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)))),
-    h('div',{class:'card'},mini(b.lines,pos),h('div',{class:'nm'},'變卦 '+fname(b),h('small',{},'第'+cnum(b.number)+'卦 · '+updown(b))))),
+    h('div',{class:'card'},mini(g.lines,pos),h('div',{class:'nm'},h('span',{class:'lab'},'本卦'),h('span',{class:'gn'},fname(g)),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)))),
+    h('div',{class:'card'},mini(b.lines,pos),h('div',{class:'nm'},h('span',{class:'lab'},'變卦'),h('span',{class:'gn'},fname(b)),h('small',{},'第'+cnum(b.number)+'卦 · '+updown(b))))),
    h('h3',{},fname(b)+' 卦辭'),h('p',{class:'lead'},b.gua_ci),bh(b.gua_ci_bh)]}
  return[];
 }
