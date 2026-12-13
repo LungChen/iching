@@ -186,6 +186,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .gd .x{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
 .gd .x:focus-visible{outline:3px solid var(--red)}
 .gd .tabs{margin-top:12px}
+@media(max-width:420px){.tabs{gap:2px}.tab{flex:1 0 auto;padding:0 8px;font-size:16px}}
 [hidden]{display:none!important}
 footer.band{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
 footer p{margin:0 0 6px}
@@ -212,6 +213,10 @@ footer #thx li b{color:var(--ink);font-weight:700}
 .srcp th,.srcp td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;text-align:left;vertical-align:top;line-height:1.6}
 .srcp th{color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap}
 .srcp td:first-child{white-space:nowrap}
+.srcp td.nw,.srcp th.nw{white-space:nowrap}
+.srcp table.stack{min-width:0}
+.srcp table.stack td:first-child{white-space:normal;width:22%;font-weight:700}
+@media(max-width:760px){.srcp table.stack thead{display:none}.srcp table.stack tr{display:block;border-bottom:1px solid var(--rule);padding:12px 0}.srcp table.stack td,.srcp table.stack td:first-child{display:block;border:0;padding:2px 0;width:auto}.srcp table.stack td[data-label]::before{content:attr(data-label) '：';color:var(--mute);font-weight:700;font-size:14px}}
 .srcp .cnt{color:var(--mute);font-weight:400;font-size:15px}
 .srcp details{margin-top:18px}
 .srcp .note{margin-top:6px}
@@ -515,27 +520,27 @@ function route(){const pg=({'#song':'song','#xiang':'xiang','#src':'src'})[locat
 }
 /* ---------- 資料來源頁：內容在 sources.json（由 tools/build_sources.py 從校對報告產生），第一次打開才載入 ---------- */
 let srcLoaded=false;
-function srcTable(t){return h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},...t.headers.map(x=>h('th',{scope:'col'},x)))),
- h('tbody',{},...t.rows.map(r=>h('tr',{},...r.map(c=>h('td',{},c)))))))}
+function srcTable(t,nw=[]){const c=i=>nw.includes(i)?{class:'nw'}:{};return h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},...t.headers.map((x,i)=>h('th',{scope:'col',...c(i)},x)))),
+ h('tbody',{},...t.rows.map(r=>h('tr',{},...r.map((x,i)=>h('td',c(i),x)))))))}
 function srcH(title,n){return h('h3',{},title,n!=null?h('span',{class:'cnt'},'　'+n+' 處'):'')}
 function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  srcH('一、每種內容的出處'),
- h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
-  h('tbody',{},...d.sources.map(x=>h('tr',{},h('td',{},x.what),h('td',{},x.base),h('td',{},x.check||'—'),
-   h('td',{},...x.links.flatMap((l,i)=>[i?h('br'):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.name)]))))))),
+ h('div',{class:'tw'},h('table',{class:'stack'},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
+  h('tbody',{},...d.sources.map(x=>h('tr',{},h('td',{},x.what),h('td',{'data-label':'依據'},x.base),h('td',{'data-label':'比對'},x.check||'—'),
+   h('td',{'data-label':'連結'},...x.links.flatMap((l,i)=>[i?h('br'):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.name)]))))))),
  h('p',{class:'note'},'經文和王弼注的電子文字取自漢籍リポジトリ（Kanseki Repository）。'),
  srcH('二、比對時參考的版本'),
  h('ul',{},...d.compare.map(([a,c])=>h('li',{},h('b',{},a),'：'+c))),
  srcH('三、用字原則'),
  h('ul',{},...d.principles.map(x=>h('li',{},x))),
  srcH('四、經文改過的字',d.jing_changes.rows.length),
- h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes),
- h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept)),
+ h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes,[3]),
+ h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept,[2])),
  srcH('五、王弼注改過的字',d.zhu_fixed.rows.length),
  h('p',{class:'note'},'四部叢刊電子本的錄入錯字，改用四庫本的寫法。'),srcTable(d.zhu_fixed),
  h('ul',{},...d.zhu_missing.map(x=>h('li',{},x))),
  srcH('六、王弼注兩種都讀得通、維持底本的地方',d.zhu_pending.rows.length),
- h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending),
+ h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending,[1,2]),
  srcH('七、注文裡的「〓」'),
  h('p',{},d.gaiji_note),
  h('ul',{},...d.gaiji.map(x=>h('li',{},h('b',{},x.where),'：'+x.text+'。'+x.why))),
