@@ -155,7 +155,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .card{display:grid;gap:10px}
 .card .nm{font-size:clamp(18px,calc((100vw - 2 * max(5vw,16px) - 18px) / 2 / 4.6),28px);font-weight:900;line-height:1.15}
 /* 「本卦／變卦」標籤自成一行，卦名（最多四字）固定一行 */
-.card .nm .lab{display:block;font-size:15px;font-weight:700;color:var(--mute);letter-spacing:.1em;margin-bottom:2px}
+.card .nm .clab{display:block;text-align:left;font-size:15px;font-weight:700;color:var(--mute);letter-spacing:.1em;margin-bottom:2px}
 .card .nm .gn{display:block;white-space:nowrap}
 .card .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
 .note{color:var(--mute);font-size:14px;margin-top:18px}
@@ -214,9 +214,10 @@ footer #thx li b{color:var(--ink);font-weight:700}
 .srcp th{color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap}
 .srcp td:first-child{white-space:nowrap}
 .srcp td.nw,.srcp th.nw{white-space:nowrap}
-.srcp table.stack{min-width:0}
-.srcp table.stack td:first-child{white-space:normal;width:22%;font-weight:700}
-@media(max-width:760px){.srcp table.stack thead{display:none}.srcp table.stack tr{display:block;border-bottom:1px solid var(--rule);padding:12px 0}.srcp table.stack td,.srcp table.stack td:first-child{display:block;border:0;padding:2px 0;width:auto}.srcp table.stack td[data-label]::before{content:attr(data-label) '：';color:var(--mute);font-weight:700;font-size:14px}}
+.srcp table.srcstack{min-width:0}
+.srcp table.wide{min-width:600px}
+.srcp table.srcstack td:first-child{white-space:normal;width:22%;font-weight:700}
+@media(max-width:760px){.srcp table.srcstack thead{display:none}.srcp table.srcstack tr{display:block;border-bottom:1px solid var(--rule);padding:12px 0}.srcp table.srcstack td,.srcp table.srcstack td:first-child{display:block;border:0;padding:2px 0;width:auto}.srcp table.srcstack td[data-label]::before{content:attr(data-label) '：';color:var(--mute);font-weight:700;font-size:14px}}
 .srcp .cnt{color:var(--mute);font-weight:400;font-size:15px}
 .srcp details{margin-top:18px}
 .srcp .note{margin-top:6px}
@@ -371,8 +372,8 @@ function paneContent(g,pos,tab,res){
  if(tab==='bian'&&res){const b=res.bian,y=g.yao[pos-1];
   return[h('h2',{},'變卦'),h('p',{class:'note',style:'margin-top:0'},'本卦第'+cnum(pos)+'爻（'+y.label+'）'+(y.yin_yang==='陽'?'陽變陰':'陰變陽')+'。'),
    h('div',{class:'bian'},
-    h('div',{class:'card'},mini(g.lines,pos),h('div',{class:'nm'},h('span',{class:'lab'},'本卦'),h('span',{class:'gn'},fname(g)),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)))),
-    h('div',{class:'card'},mini(b.lines,pos),h('div',{class:'nm'},h('span',{class:'lab'},'變卦'),h('span',{class:'gn'},fname(b)),h('small',{},'第'+cnum(b.number)+'卦 · '+updown(b))))),
+    h('div',{class:'card'},mini(g.lines,pos),h('div',{class:'nm'},h('span',{class:'clab'},'本卦'),h('span',{class:'gn'},fname(g)),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)))),
+    h('div',{class:'card'},mini(b.lines,pos),h('div',{class:'nm'},h('span',{class:'clab'},'變卦'),h('span',{class:'gn'},fname(b)),h('small',{},'第'+cnum(b.number)+'卦 · '+updown(b))))),
    h('h3',{},fname(b)+' 卦辭'),h('p',{class:'lead'},b.gua_ci),bh(b.gua_ci_bh)]}
  return[];
 }
@@ -520,12 +521,12 @@ function route(){const pg=({'#song':'song','#xiang':'xiang','#src':'src'})[locat
 }
 /* ---------- 資料來源頁：內容在 sources.json（由 tools/build_sources.py 從校對報告產生），第一次打開才載入 ---------- */
 let srcLoaded=false;
-function srcTable(t,nw=[]){const c=i=>nw.includes(i)?{class:'nw'}:{};return h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},...t.headers.map((x,i)=>h('th',{scope:'col',...c(i)},x)))),
+function srcTable(t,nw=[],cls){const c=i=>nw.includes(i)?{class:'nw'}:{};return h('div',{class:'tw'},h('table',cls?{class:cls}:{},h('thead',{},h('tr',{},...t.headers.map((x,i)=>h('th',{scope:'col',...c(i)},x)))),
  h('tbody',{},...t.rows.map(r=>h('tr',{},...r.map((x,i)=>h('td',c(i),x)))))))}
 function srcH(title,n){return h('h3',{},title,n!=null?h('span',{class:'cnt'},'　'+n+' 處'):'')}
 function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  srcH('一、每種內容的出處'),
- h('div',{class:'tw'},h('table',{class:'stack'},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
+ h('div',{class:'tw'},h('table',{class:'srcstack'},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
   h('tbody',{},...d.sources.map(x=>h('tr',{},h('td',{},x.what),h('td',{'data-label':'依據'},x.base),h('td',{'data-label':'比對'},x.check||'—'),
    h('td',{'data-label':'連結'},...x.links.flatMap((l,i)=>[i?h('br'):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.name)]))))))),
  h('p',{class:'note'},'經文和王弼注的電子文字取自漢籍リポジトリ（Kanseki Repository）。'),
@@ -534,10 +535,10 @@ function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  srcH('三、用字原則'),
  h('ul',{},...d.principles.map(x=>h('li',{},x))),
  srcH('四、經文改過的字',d.jing_changes.rows.length),
- h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes,[3]),
+ h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes,[3],'wide'),
  h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept,[2])),
  srcH('五、王弼注改過的字',d.zhu_fixed.rows.length),
- h('p',{class:'note'},'四部叢刊電子本的錄入錯字，改用四庫本的寫法。'),srcTable(d.zhu_fixed),
+ h('p',{class:'note'},'四部叢刊電子本的錄入錯字、讀不通的地方，以及兩種都讀得通但其他古書引文支持四庫本的地方，改用四庫本的寫法。'),srcTable(d.zhu_fixed),
  h('ul',{},...d.zhu_missing.map(x=>h('li',{},x))),
  srcH('六、王弼注兩種都讀得通、維持底本的地方',d.zhu_pending.rows.length),
  h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending,[1,2]),
@@ -565,7 +566,7 @@ let thxLoaded=false;
 $('thanks').addEventListener('toggle',()=>{if(!$('thanks').open||thxLoaded)return;thxLoaded=true;
  fetch('thanks.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{
   const box=$('thx');
-  if(!Array.isArray(list)||!list.length){box.replaceChildren(h('p',{},'目前還沒有，歡迎用「回報錯誤」表單告訴我。'));return}
+  if(!Array.isArray(list)||!list.length){box.replaceChildren(h('p',{},'目前還沒有，歡迎用「回報錯誤」表單告訴我錯處，修正後會更新至此，謝謝！'));return}
   box.replaceChildren(h('p',{},'謝謝以下幫忙回報錯誤的朋友：'),h('ul',{},...list.map(x=>typeof x==='string'?h('li',{},h('b',{},x)):h('li',{},h('b',{},x.name||''),x.note?'　'+x.note:''))));
  }).catch(()=>{thxLoaded=false;$('thx').replaceChildren(h('p',{},'名單暫時載入不了，請稍後再試。'))})});
 fetch('iching.json',{cache:'no-cache'})  // 每次向伺服器確認有沒有新版（沒變只回 304，很快），之後修正 JSON 也會馬上看到
