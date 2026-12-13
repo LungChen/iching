@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數字卦速查</title>
+<meta name="claude:search" content="數字卦查詢工具：在一個輸入框依序輸入三個三位數（或按隨機三數自動產生），數字會以動畫移到下、中、上三個位置，前兩個除以八得下卦與上卦，第三個除以六得動爻，結果畫出六爻卦象並可切換卦辭、爻辭、彖傳、象傳、說卦傳與變卦。另有六十四卦卦名次序歌頁，點卦名展開該卦經傳。像一本可互動的易經速查手冊，又稱梅花易數、報數起卦。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap">
+<style>
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-003400.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-003400.woff2) format('woff2');unicode-range:U+3400-34FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-003600.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-003600.woff2) format('woff2');unicode-range:U+3600-36FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-003700.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-003700.woff2) format('woff2');unicode-range:U+3700-37FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-004100.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-004100.woff2) format('woff2');unicode-range:U+4100-41FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-004400.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-004400.woff2) format('woff2');unicode-range:U+4400-44FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-004600.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-004600.woff2) format('woff2');unicode-range:U+4600-46FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-004700.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-004700.woff2) format('woff2');unicode-range:U+4700-47FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-004900.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-004900.woff2) format('woff2');unicode-range:U+4900-49FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-020200.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-020200.woff2) format('woff2');unicode-range:U+20200-202FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-021d00.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-021d00.woff2) format('woff2');unicode-range:U+21D00-21DFF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-024400.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-024400.woff2) format('woff2');unicode-range:U+24400-244FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-024800.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-024800.woff2) format('woff2');unicode-range:U+24800-248FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-024b00.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-024b00.woff2) format('woff2');unicode-range:U+24B00-24BFF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-024f00.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-024f00.woff2) format('woff2');unicode-range:U+24F00-24FFF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-025600.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-025600.woff2) format('woff2');unicode-range:U+25600-256FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-025b00.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-025b00.woff2) format('woff2');unicode-range:U+25B00-25BFF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-026500.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-026500.woff2) format('woff2');unicode-range:U+26500-265FF}
+@font-face{font-family:'Jigmo TC';font-display:swap;src:url(fonts/jigmo-tc-029500.woff2) format('woff2'),url(https://unpkg.com/@free-fonts/jigmo-tc@1.0.1/fonts/jigmo-tc-029500.woff2) format('woff2');unicode-range:U+29500-295FF}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111213);--ink:light-dark(#1b1b1c,#ececea);--mute:light-dark(#5d5d5f,#a3a3a6);
+--rule:light-dark(#e7e5e1,#2b2c2f);--red:light-dark(#b9301b,#ff6b4f);--soft:light-dark(#fbeeea,#2a1814);--panel:light-dark(#f6f5f2,#1a1b1d);
+--band:#151617;--bandink:#f4f3ef;--bandmute:#a7a7a4;--bandred:#ff5a3c;--yao:#f4f3ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Serif TC","Jigmo TC","Songti TC","PMingLiU","MingLiU-ExtB","Noto Serif CJK TC",serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink);padding-bottom:clamp(28px,4vw,56px)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:6px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;font-weight:900;letter-spacing:.04em}
+nav{display:flex;gap:6px}
+nav a{color:var(--bandmute);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center;padding:0 12px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--bandink);border-bottom-color:var(--bandred)}
+nav a:focus-visible{outline:3px solid var(--bandred);outline-offset:2px}
+@media(max-width:420px){nav a{padding:0 8px}}
+.sub{color:var(--bandmute);margin:6px 0 22px;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:720px){.stage{grid-template-columns:minmax(0,1fr)}}
+.ask label{display:block;font-size:16px;color:var(--bandmute);margin-bottom:8px}
+.ask label b{color:var(--bandink);font-size:19px}
+.askrow{display:flex;gap:10px;align-items:center}
+#num{width:5.2ch;font-weight:700;font-size:40px;line-height:1;font-family:inherit;text-align:center;letter-spacing:.06em;padding:12px 6px;border-radius:12px;border:2px solid #5a5b5e;background:#202123;color:var(--bandink);outline:none}
+#num:focus-visible{border-color:var(--bandred);box-shadow:0 0 0 3px rgba(255,90,60,.35)}
+#num.err{border-color:var(--bandred)}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #6b6c6f}
+.dots i.on{background:var(--bandred);border-color:var(--bandred)}
+.stack{display:grid;gap:6px;margin-top:22px;border-left:2px solid #2f3033;padding-left:14px}
+.srow{display:grid;grid-template-columns:2.2em max-content minmax(0,1fr);gap:14px;align-items:center;min-height:62px}
+.srow .pos{font-size:14px;color:#6b6c6f}
+/* 數字欄寬用數字自己的字級量（em），三位數一定放得下，不會壓到右邊的說明 */
+.sn{font-weight:700;font-size:40px;line-height:1;letter-spacing:.04em;text-align:center;visibility:hidden;min-width:2.3em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.srow{gap:10px}.sn{font-size:34px}}
+.sn.in{visibility:visible}
+.sv{font-size:17px;line-height:1.4;opacity:0}
+.sv.in{opacity:1}
+.sv small{display:block;color:var(--bandmute);font-size:14px}
+.sv b{font-size:21px}
+.fly{position:fixed;z-index:50;font-weight:700;font-size:40px;line-height:1;letter-spacing:.06em;color:var(--bandred);display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:"Noto Serif TC",serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{font:inherit;font-size:16px;cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #5a5b5e;background:transparent;color:var(--bandink)}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.nm-btn:focus-visible{outline:3px solid var(--bandred);outline-offset:2px}
+.msg{color:var(--bandred);font-size:15px;min-height:1.4em;margin:10px 0 0}
+.msg.info{color:var(--bandmute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3b3c3f;background:#1e1f21;color:var(--bandink);font-size:14px}
+.chips .k{color:var(--bandmute);font-size:13px;width:100%;display:flex;align-items:center;gap:12px}
+.chips .clr{min-height:28px;padding:0 10px;border-radius:14px;border:1px solid #3b3c3f;background:none;color:var(--bandmute);font-size:13px;cursor:pointer}
+.chips .clr:hover{color:var(--bandink);border-color:#5a5b5f}
+.gua{display:grid;justify-items:center;gap:10px;align-self:center}
+.wait{color:var(--bandmute);text-align:center;border:1px dashed #3a3b3e;border-radius:12px;padding:40px 20px;width:100%;max-width:360px}
+.fig{display:grid;grid-template-columns:3.2em minmax(0,240px) 3.2em;gap:0 12px;width:100%;max-width:360px;align-items:center}
+.lines{display:grid;gap:12px}
+.ln{height:22px;display:flex;gap:16%}
+.ln i{flex:1;background:var(--yao);border-radius:2px}
+.ln.mv i{background:var(--bandred)}
+.gap{height:10px}
+.lab{font-size:14px;color:var(--bandmute);line-height:1.3;text-align:center}
+.lab b{display:block;font-size:22px;color:var(--bandink)}
+.mark{font-size:14px;color:var(--bandred);font-weight:700;white-space:nowrap}
+.side{display:grid;gap:12px}
+.side>div{height:22px;display:flex;align-items:center}
+.name{text-align:center;line-height:1.2}
+.name .big{font-size:clamp(40px,8vw,64px);letter-spacing:.06em;font-weight:900;display:block;line-height:1}
+.name .full{font-size:16px;color:var(--bandmute)}
+.dong{max-width:30em;text-align:center;font-size:17px;line-height:1.6;border-top:1px solid #333;padding-top:10px;margin:4px 0 0}
+.dong span{color:var(--bandred);font-weight:700;margin-right:.5em}
+main .wrap{max-width:860px}
+.empty{color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font-weight:700;font-size:17px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tab:focus-visible{outline-color:var(--red)}
+.pane{padding-top:10px}
+.pane h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.pane h3{font-size:18px;margin:26px 0 8px;color:var(--mute)}
+.lead{font-size:clamp(19px,2.6vw,23px);line-height:1.8;margin:0}
+.yl{list-style:none;margin:0;padding:0}
+.yl li{display:grid;grid-template-columns:2.8em 3.6em minmax(0,1fr);gap:4px 12px;padding:12px 10px;border-bottom:1px solid var(--rule);align-items:start}
+/* 每一爻左邊畫出自己那一條，由上爻排到初爻，跟卦象由上往下看的順序一樣 */
+.yb{display:flex;align-items:center;gap:22%;height:1.75em;height:1lh}
+.yb b{flex:1;height:9px;background:var(--ink);border-radius:1px}
+.yl li.on .yb b{background:var(--red)}
+.yl li.p4{margin-bottom:10px}
+@media(max-width:420px){.yl li{grid-template-columns:2.2em 3.2em minmax(0,1fr);gap:4px 10px;padding:10px 6px}}
+.yl li.on{background:var(--soft);border-radius:8px;border-bottom-color:transparent}
+.yl .t{font-weight:700}
+.zhu{font-size:.72em;line-height:1.7;color:var(--mute);margin:0 .35em;letter-spacing:.02em}
+.zhu i{font-style:normal;font-size:.85em;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:0 .2em;margin-right:.3em;vertical-align:.1em}
+.nozhu .zhu{display:none}
+.bh{display:block;margin:10px 0 4px;padding:10px 14px 12px;background:var(--panel);border-left:3px solid var(--rule);border-radius:4px 10px 10px 4px;font-size:.9em;line-height:1.8;color:var(--ink)}
+.bh i{display:block;font-style:normal;font-size:12px;color:var(--mute);letter-spacing:.04em;margin-bottom:2px}
+.bh p{margin:0}.bh p+p{margin-top:6px}
+.nobh .bh{display:none}
+.zrow{gap:10px;flex-wrap:wrap}
+.zrow{display:flex;justify-content:flex-end;padding-top:12px}
+.zsw{min-height:36px;padding:0 12px 0 10px;border:1px solid var(--rule);border-radius:18px;background:none;color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.zsw::before{content:"";width:30px;height:16px;border-radius:8px;background:radial-gradient(circle at 8px 50%,#fff 5px,transparent 5.5px),var(--rule)}
+.zsw[aria-pressed=true]{color:var(--ink)}
+.zsw[aria-pressed=true]::before{background:radial-gradient(circle at 22px 50%,#fff 5px,transparent 5.5px),var(--red)}
+.zsw::after{content:"隱藏中"}.zsw[aria-pressed=true]::after{content:"顯示中"}
+.zsw:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.yl .xx{margin-top:6px;font-size:15px;line-height:1.7;color:var(--mute)}
+.pane h3.first{margin-top:4px}
+.yl li.on .t{color:var(--red)}
+.tag{display:inline-block;font-size:13px;color:#fff;background:var(--red);border-radius:4px;padding:0 6px;margin-left:6px;line-height:1.6;vertical-align:2px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px}
+.sg section{border-top:2px solid var(--ink);padding-top:10px}
+.sg h3{margin:0 0 6px;color:var(--ink);font-size:20px}
+.sg p{margin:0 0 8px}
+.ch{color:var(--mute);font-size:14px;margin-right:.6em}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.bian{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;align-items:start}
+.mini{display:grid;gap:6px;width:90px;flex:none}
+.mini i{display:flex;gap:18%;height:10px}
+.mini i b{flex:1;background:var(--ink);border-radius:1px}
+.mini i.mv b{background:var(--red)}
+.card{display:grid;gap:10px}
+.card .nm{font-size:28px;font-weight:900;line-height:1.1}
+.card .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+/* 卦序歌 */
+.song h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 4px}
+.song .src{color:var(--mute);font-size:14px;margin:0 0 20px}
+.song h3{font-size:16px;color:var(--mute);margin:26px 0 6px;font-weight:700}
+.qx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin-top:8px}
+@media(max-width:760px){.qx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qx .it{display:flex;align-items:center;gap:16px;padding:16px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+.tg{display:grid;gap:7px;width:60px;flex:none}
+.tg i{display:flex;gap:20%;height:12px}
+.tg i b{flex:1;background:var(--ink);border-radius:1px}
+.qx .ph{font-size:clamp(24px,3.4vw,30px);font-weight:900;line-height:1.2;letter-spacing:.06em}
+.qx .ph small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:4px}
+@media(max-width:380px){.qx .it{gap:10px;padding:12px 10px}.tg{width:46px}}
+.verse{font-size:clamp(22px,3.4vw,28px);line-height:2;margin:0;padding:4px 0;border-bottom:1px solid var(--rule)}
+.verse span{color:var(--mute)}
+.nm-btn{font:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:0 1px;border-bottom:2px solid var(--rule);cursor:pointer;line-height:1.3}
+.nm-btn[aria-expanded=true]{color:var(--red);border-bottom-color:var(--red)}
+.gd{background:var(--panel);border-radius:14px;padding:18px clamp(14px,3vw,26px) 22px;margin:10px 0 18px}
+.gd .hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gd .hd .nm{font-size:32px;font-weight:900;line-height:1.1}
+.gd .hd .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.gd .x{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.gd .x:focus-visible{outline:3px solid var(--red)}
+.gd .tabs{margin-top:12px}
+[hidden]{display:none!important}
+footer.band{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 6px}
+footer .report{margin-top:14px}
+footer .report a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;color:var(--ink);font-weight:700;text-decoration:none}
+footer .report a:hover{border-color:var(--red);color:var(--red)}
+footer .report a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+footer details.thanks{margin:6px 0 0;border:0;padding:0}
+footer .thanks summary{display:inline-flex;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:20px;color:var(--ink);list-style:none}
+footer .thanks summary::-webkit-details-marker{display:none}
+footer .thanks summary::after{content:"▾";margin-left:8px;color:var(--mute)}
+footer .thanks[open] summary::after{content:"▴"}
+footer .thanks summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+footer #thx{padding:10px 2px 0}
+footer #thx ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer #thx li b{color:var(--ink);font-weight:700}
+/* 資料來源頁 */
+.srcp h3{font-size:20px;color:var(--ink);margin:34px 0 8px}
+.srcp p,.srcp li{line-height:1.8}
+.srcp ul{padding-left:1.3em;margin:6px 0}
+.srcp a{color:var(--ink)}
+.srcp .tw{overflow-x:auto;margin:8px 0 4px;-webkit-overflow-scrolling:touch}
+.srcp table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+.srcp th,.srcp td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;text-align:left;vertical-align:top;line-height:1.6}
+.srcp th{color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap}
+.srcp td:first-child{white-space:nowrap}
+.srcp .cnt{color:var(--mute);font-weight:400;font-size:15px}
+.srcp details{margin-top:18px}
+.srcp .note{margin-top:6px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top"><h1>數字卦速查</h1>
+   <nav aria-label="頁面"><a href="#cast" id="nav-cast">起卦</a><a href="#xiang" id="nav-xiang">取象歌</a><a href="#song" id="nav-song">卦序歌</a></nav></div>
+  <div id="cast-top">
+   <p class="sub">輸入三個 100 到 999 的數。第一個落在最下面得下卦，第二個在中間得上卦，第三個在最上面得動爻。</p>
+   <div class="stage">
+    <div>
+     <div class="ask">
+      <label for="num" id="askLab">　</label>
+      <div class="askrow"><input id="num" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      <p class="msg" id="msg" role="status"></p>
+     </div>
+     <div class="stack" id="stack">
+      <div class="srow"><span class="pos">上</span><span class="sn" id="s2"></span><div class="sv" id="v2"></div></div>
+      <div class="srow"><span class="pos">中</span><span class="sn" id="s1"></span><div class="sv" id="v1"></div></div>
+      <div class="srow"><span class="pos">下</span><span class="sn" id="s0"></span><div class="sv" id="v0"></div></div>
+     </div>
+     <div class="row"><button class="btn" id="rand" type="button">隨機三數</button><button class="btn" id="undo" type="button" hidden>退回上一個</button><button class="btn" id="clear" type="button">重新起卦</button></div>
+     <div class="chips" id="hist"></div>
+    </div>
+    <div class="gua" id="gua" aria-live="polite"><p class="wait">載入卦象資料中…</p></div>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap" id="cast-main"></div>
+ <div class="wrap song" id="xsong" hidden>
+  <h2>八卦取象歌</h2>
+  <p class="src">宋．朱熹《周易本義》卷首。每句旁邊是該卦的三爻，由下往上數：最下面是初爻。</p>
+  <div class="qx" id="qx"></div>
+ </div>
+ <div class="wrap song" id="song" hidden>
+  <h2>上下經卦名次序歌</h2>
+  <p class="src">宋．朱熹《周易本義》。點卦名展開該卦經傳，再點一次收起。</p>
+  <div id="verses"></div>
+ </div>
+ <div class="wrap song srcp" id="srcpage" hidden>
+  <h2>資料來源</h2>
+  <p class="src">本站每一段文字從哪裡來、和哪些版本比對過、改了哪些字。看到疑問可以先在這裡查；有錯請用頁底「回報錯誤」告訴我。</p>
+  <div id="srcbody"><p>載入中…</p></div>
+ </div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <p>先天八卦數：乾一、兌二、離三、震四、巽五、坎六、艮七、坤八；除以 8 整除當坤，除以 6 整除當第六爻。</p>
+  <p>經文依王弼注本（四部叢刊影宋本）逐字校對，顯示時改用通行字形，「无」不改作「無」。白話翻譯由 AI 撰寫，僅供參考。</p>
+  <p class="report"><a href="#src">資料來源</a>　<a href="https://docs.google.com/forms/d/e/1FAIpQLSdqu4p1MsXMX7WUd1jjoHbpCiLejLln6AEHyGv_MBJ1W9J-ow/viewform" target="_blank" rel="noopener noreferrer">回報錯誤</a></p>
+  <p>想知道經文出處或改過哪些字，請看「資料來源」；看到錯字或問題，歡迎用「回報錯誤」表單告訴我。</p>
+  <details class="thanks" id="thanks"><summary>感謝名單</summary><div id="thx"><p>載入中…</p></div></details>
+ </div>
+</footer>
+
+<script id="logic">
+const CN='〇一二三四五六七八九';
+function cnum(n){if(n<=10)return n===10?'十':CN[n];const t=Math.floor(n/10),o=n%10;return(t>1?CN[t]:'')+'十'+(o?CN[o]:'')}
+function parseNum(s){s=String(s).trim();if(!/^\d{3}$/.test(s))return null;const n=+s;return n>=100&&n<=999?n:null}
+function trigramOf(n){const r=n%8;return{r,num:r===0?8:r}}
+function movingOf(n){const r=n%6;return{r,pos:r===0?6:r}}
+function cast(D,a,b,c){
+ const byNum={};D.trigrams.forEach(t=>byNum[t.xiantian_number]=t);
+ const lo=trigramOf(a),up=trigramOf(b),mv=movingOf(c);
+ const lower=byNum[lo.num],upper=byNum[up.num];
+ const h=D.hexagrams[D.lookup_upper_lower[upper.name+lower.name]-1];
+ const arr=h.lines.split('');arr[mv.pos-1]=arr[mv.pos-1]==='1'?'0':'1';const cl=arr.join('');
+ const bian=D.hexagrams.find(x=>x.lines===cl);
+ return{lo,up,mv,lower,upper,h,bian};
+}
+// 朱熹《周易本義》上下經卦名次序歌；前三句為上經三十卦
+const SONG=['乾坤屯蒙需訟師，比小畜兮履泰否。','同人大有謙豫隨，蠱臨觀兮噬嗑賁。','剝復无妄大畜頤，大過坎離三十備。','咸恆遯兮及大壯，晉與明夷家人睽。','蹇解損益夬姤萃，升困井革鼎震繼。','艮漸歸妹豐旅巽，兌渙節兮中孚至。','小過既濟兼未濟，是為下經三十四。'];
+// 把每句拆成「卦名」與「連接字」，依卦序逐一比對，回傳 [[{n:卦序}|字串,...],...]
+function tokenizeSong(names){let k=0;return SONG.map(l=>{const out=[];let i=0,buf='';while(i<l.length){if(k<names.length&&l.startsWith(names[k],i)){if(buf){out.push(buf);buf=''}out.push({n:k+1});i+=names[k].length;k++}else{buf+=l[i];i++}}if(buf)out.push(buf);return out})}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const inp=$('num');
+let D=null,TRI={},nums=[],busy=false,last=null;
+const mainState={tab:'gua'},songState={tab:'gua'};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const still=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==='class')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const TABS=[['gua','卦辭'],['yao','爻辭'],['shuo','說卦傳'],['wen','文言'],['bian','變卦']];
+const tri=t=>t.name+' '+t.symbol+' '+t.image;
+// 顯示用卦名（上卦象＋下卦象＋卦名），坎卦寫「坎為水」（編者 12/13 選定）
+const NAME_OVERRIDE={};
+const fname=g=>NAME_OVERRIDE[g.number]||g.full_name;
+const updown=g=>'上'+g.upper+'下'+g.lower;
+const PROMPT=[['第一個數','放在最下面，得下卦'],['第二個數','放在中間，得上卦'],['第三個數','放在最上面，得動爻'],['再起一卦','輸入新的第一個數']];
+
+/* ---------- 卦象圖 ---------- */
+function lineRow(bit,mv){const r=h('div',{class:'ln'+(mv?' mv':'')});if(bit==='1')r.append(h('i'));else r.append(h('i'),h('i'));return r}
+function figure(res){
+ const {h:g,mv,upper,lower}=res;const L=h('div',{class:'lines'}),S=h('div',{class:'side'});
+ for(let p=6;p>=1;p--){L.append(lineRow(g.lines[p-1],p===mv.pos));if(p===4)L.append(h('div',{class:'gap'}));
+  S.append(h('div',{},p===mv.pos?h('span',{class:'mark'},'← 動'):''));if(p===4)S.append(h('div',{class:'gap'}))}
+ const labs=h('div',{style:'display:grid;gap:12px;align-self:stretch;align-content:space-around'},
+  h('div',{class:'lab'},'上卦',h('b',{},upper.name+' '+upper.symbol),upper.image),
+  h('div',{class:'lab'},'下卦',h('b',{},lower.name+' '+lower.symbol),lower.image));
+ return h('div',{class:'fig',role:'img','aria-label':fname(g)+'，動爻在第'+cnum(mv.pos)+'爻'},labs,L,S);
+}
+function mini(lines,pos){const m=h('div',{class:'mini','aria-hidden':'true'});for(let p=6;p>=1;p--){const i=h('i',{class:p===pos?'mv':''});if(lines[p-1]==='1')i.append(h('b'));else i.append(h('b'),h('b'));m.append(i)}return m}
+
+/* ---------- 經傳分頁（起卦結果與卦序歌共用） ---------- */
+function yaoBar(yang){return h('span',{class:'yb','aria-hidden':'true'},yang?h('b'):[h('b'),h('b')])}
+/* 王弼注：經文照片段切開，每段後面接注文（可用開關整個隱藏）。片段接起來一定等於原經文，沒有注就照原文顯示。 */
+function zt(text,segs){
+ if(!segs||!segs.length||segs.map(x=>x.jing).join('')!==text)return[text];
+ const out=[];segs.forEach(x=>{out.push(x.jing);if(x.zhu)out.push(h('span',{class:'zhu'},h('i',{},'注'),x.zhu))});return out}
+function yaoText(y,on){return h('div',{},h('div',{},...zt(y.text,y.text_zhu),on?h('span',{class:'tag'},'動爻'):''),h('div',{class:'xx'},'象曰：',...zt(y.xiao_xiang,y.xiao_xiang_zhu)),bh(y.text_bh,y.xiao_xiang_bh))}
+/* 顯示開關：王弼注、AI 白話翻譯。選擇記在 localStorage，所有開關同步 */
+const SW={zhu:{key:'szg-zhu',cls:'nozhu',label:'王弼注',on:store.get('szg-zhu',true)},
+          bh:{key:'szg-bh',cls:'nobh',label:'白話翻譯',on:store.get('szg-bh',true)}};
+let showZhu=SW.zhu.on;
+function applySw(){for(const k in SW)document.body.classList.toggle(SW[k].cls,!SW[k].on);showZhu=SW.zhu.on}
+function applyZhu(){applySw()}
+function swButton(k){const o=SW[k];const b=h('button',{class:'zsw',type:'button','data-sw':k,'aria-pressed':String(o.on),onclick:()=>{o.on=!o.on;store.set(o.key,o.on);applySw();
+  document.querySelectorAll?document.querySelectorAll('.zsw[data-sw="'+k+'"]').forEach(x=>x.setAttribute('aria-pressed',String(o.on))):b.setAttribute('aria-pressed',String(o.on))}},o.label);return b}
+function zhuSwitch(){return swButton('zhu')}
+/* AI 白話翻譯：整段放在一則內容的最後面，不切進經文。資料沒有這個欄位就不顯示 */
+let hasBh=false;
+function bh(...xs){const ps=xs.flat().filter(x=>typeof x==='string'&&x.trim());if(!ps.length)return null;
+ return h('div',{class:'bh'},h('i',{},'AI 白話翻譯，僅供參考'),...ps.map(t=>h('p',{},t)))}
+function yaoList(g,pos){
+ const ul=h('ul',{class:'yl'});
+ // 由上爻往下排到初爻，左邊是該爻的陰陽線，整列合起來就是卦象；每一爻的爻辭下面接它的小象（王弼本的編排）
+ g.yao.slice().sort((a,b)=>b.position-a.position).forEach(y=>{const on=y.position===pos;
+  ul.append(h('li',{class:(on?'on ':'')+'p'+y.position},yaoBar(g.lines[y.position-1]==='1'),h('span',{class:'t'},y.label),yaoText(y,on)))});
+ if(g.yong)ul.append(h('li',{},h('span'),h('span',{class:'t'},g.yong.label),yaoText(g.yong,false)));
+ return ul;
+}
+function shuoP(s){return[h('p',{},h('span',{class:'ch'},'第'+cnum(s.chapter)+'章'),s.text),bh(s.text_bh||s.bh)]}
+function shuoSec(t){return h('section',{},h('h3',{},tri(t)),...t.shuogua.flatMap(shuoP))}
+function paneContent(g,pos,tab,res){
+ const up=TRI[g.upper],lo=TRI[g.lower];
+ // 卦辭分頁：卦辭、彖傳、大象依王弼本順序接在一起
+ if(tab==='gua')return[h('h2',{},fname(g)),h('h3',{class:'first'},'卦辭'),h('p',{class:'lead'},...zt(g.gua_ci,g.gua_ci_zhu)),bh(g.gua_ci_bh),
+  h('h3',{},'彖傳'),h('p',{class:'lead'},'彖曰：',...zt(g.tuan,g.tuan_zhu)),bh(g.tuan_bh),h('h3',{},'象傳（大象）'),h('p',{class:'lead'},'象曰：',...zt(g.da_xiang,g.da_xiang_zhu)),bh(g.da_xiang_bh)];
+ if(tab==='yao')return[h('h2',{},'爻辭'),h('p',{class:'note',style:'margin-top:0'},'每一爻下面接著它的小象。'),yaoList(g,pos)];
+ if(tab==='shuo'){const secs=[shuoSec(up)];if(lo!==up)secs.push(shuoSec(lo));
+  return[h('h2',{},'說卦傳'),h('p',{class:'note',style:'margin-top:0'},'上卦'+up.name+'、下卦'+lo.name+'在說卦傳中的相關文句。'),h('div',{class:'sg'},secs),
+   h('details',{},h('summary',{},'說卦傳全文（十一章）'),...D.shuogua.flatMap(shuoP))]}
+ if(tab==='wen'){const wb=g.wenyan_bh,per=Array.isArray(wb)&&wb.length===g.wenyan.length;
+  return[h('h2',{},'文言'),...g.wenyan.flatMap((t,i)=>[h('p',{},...zt(t,(g.wenyan_zhu||[])[i])),per?bh(wb[i]):null]),per?null:bh(wb)]}
+ if(tab==='bian'&&res){const b=res.bian,y=g.yao[pos-1];
+  return[h('h2',{},'變卦'),h('p',{class:'note',style:'margin-top:0'},'本卦第'+cnum(pos)+'爻（'+y.label+'）'+(y.yin_yang==='陽'?'陽變陰':'陰變陽')+'。'),
+   h('div',{class:'bian'},
+    h('div',{class:'card'},mini(g.lines,pos),h('div',{class:'nm'},'本卦 '+fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)))),
+    h('div',{class:'card'},mini(b.lines,pos),h('div',{class:'nm'},'變卦 '+fname(b),h('small',{},'第'+cnum(b.number)+'卦 · '+updown(b))))),
+   h('h3',{},fname(b)+' 卦辭'),h('p',{class:'lead'},b.gua_ci),bh(b.gua_ci_bh)]}
+ return[];
+}
+let uid=0;
+function infoView(g,pos,state,res,onTab){
+ const id='v'+(++uid),bar=h('div',{class:'tabs',role:'tablist'}),pane=h('div',{class:'pane',role:'tabpanel'});
+ const list=TABS.filter(([k])=>(k!=='wen'||g.wenyan)&&(k!=='bian'||res));
+ if(!list.some(t=>t[0]===state.tab))state.tab='gua';
+ function draw(){bar.replaceChildren(...list.map(([k,lab])=>h('button',{class:'tab',role:'tab',type:'button',id:id+'-'+k,'aria-selected':String(k===state.tab),
+   onclick:()=>{state.tab=k;onTab&&onTab(k);draw()}},lab)));
+  pane.replaceChildren(...paneContent(g,pos,state.tab,res).filter(Boolean));pane.setAttribute('aria-labelledby',id+'-'+state.tab)}
+ draw();return h('div',{},bar,h('div',{class:'zrow'},zhuSwitch(),hasBh?swButton('bh'):null),pane);
+}
+
+/* ---------- 起卦：一個輸入框，數字飛到下、中、上 ---------- */
+function slotText(k,n){
+ if(k<2){const t=trigramOf(n),T=TRI[D.trigrams.find(x=>x.xiantian_number===t.num).name];
+  return[h('small',{},(k===0?'下卦':'上卦')+' · ÷ 8 '+(t.r?'餘 '+t.r:'整除')),h('b',{},tri(T))]}
+ const m=movingOf(n);return[h('small',{},'動爻 · ÷ 6 '+(m.r?'餘 '+m.r:'整除')),h('b',{},'第'+cnum(m.pos)+'爻')];
+}
+function setSlot(k,n){const s=$('s'+k),v=$('v'+k);
+ if(n==null){s.textContent='';s.classList.remove('in');v.replaceChildren();v.classList.remove('in');return}
+ s.textContent=n;v.replaceChildren(...slotText(k,n));s.classList.add('in');v.classList.add('in');
+}
+function prompt(){const i=Math.min(nums.length,3),[a,b]=PROMPT[i];$('askLab').replaceChildren(h('b',{},a),'　'+b);
+ [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k<nums.length));
+ $('undo').hidden=!(nums.length>0&&nums.length<3);
+}
+function waitPanel(){$('gua').replaceChildren(h('p',{class:'wait'},nums.length?'還差 '+(3-nums.length)+' 個數':'輸入三個數後顯示卦象'));
+ $('cast-main').replaceChildren(h('p',{class:'empty'},'起卦後，這裡可以切換看卦辭、爻辭、彖傳、象傳、說卦傳和變卦。'))}
+function fly(n,k,done){
+ const to=$('s'+k);
+ if(still()||!to.getBoundingClientRect().width){done();return}
+ const a=inp.getBoundingClientRect(),b=to.getBoundingClientRect();
+ const f=h('div',{class:'fly'},String(n));Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+ document.body.append(f);
+ const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+ const an=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*0.5}px,${dy*0.5-24}px) scale(1.08)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(1)`}],{duration:650,easing:'cubic-bezier(.3,.7,.2,1)'});
+ an.onfinish=()=>{f.remove();done()};an.oncancel=an.onfinish;
+}
+function submit(onLand){
+ if(busy||!D)return false;
+ const n=parseNum(inp.value);
+ if(n==null){inp.classList.add('err');setMsg(inp.value?'請輸入 100 到 999 之間的三位數。':'請先輸入一個三位數。');return false}
+ if(nums.length===3){nums=[];[0,1,2].forEach(k=>setSlot(k,null));last=null;waitPanel()}
+ setMsg('');const k=nums.length;busy=true;clearBox(n);
+ fly(n,k,()=>{nums.push(n);setSlot(k,n);busy=false;prompt();
+  if(nums.length===3)finish(true);else waitPanel();
+  onLand&&onLand();
+  // 動畫期間已經打好下一個數：落位後接著送出
+  if(!onLand&&!rolling&&parseNum(inp.value)!=null)setTimeout(submit,0)});
+ return true;
+}
+function setMsg(t,info){$('msg').textContent=t;$('msg').classList.toggle('info',!!info)}
+function finish(save){
+ last=cast(D,nums[0],nums[1],nums[2]);store.set('szg-last',nums);
+ if(save){const hist=store.get('szg-hist',[]).filter(x=>x.join()!==nums.join());hist.unshift(nums.slice());store.set('szg-hist',hist.slice(0,8));renderHist()}
+ const g=last.h,y=g.yao[last.mv.pos-1];
+ $('gua').replaceChildren(
+  h('div',{class:'name'},h('span',{class:'big'},fname(g)),h('span',{class:'full'},'第'+cnum(g.number)+'卦 '+g.name+' · '+updown(g))),
+  figure(last),h('p',{class:'dong'},h('span',{},'動爻 '+y.label),y.text));
+ $('cast-main').replaceChildren(infoView(g,last.mv.pos,mainState,last,k=>store.set('szg-tab',k)));
+}
+function placeAll(n){nums=n.slice();[0,1,2].forEach(k=>setSlot(k,nums[k]));prompt();finish(false)}
+function renderHist(){
+ const hist=store.get('szg-hist',[]),el=$('hist');el.replaceChildren();if(!hist.length||!D)return;
+ el.append(h('span',{class:'k'},'最近查過',h('button',{class:'clr',type:'button',onclick:()=>{if(rolling)return;store.set('szg-hist',[]);renderHist()}},'清除紀錄')));
+ hist.forEach(n=>{const r=cast(D,n[0],n[1],n[2]);el.append(h('button',{class:'chip',type:'button',onclick:()=>{if(!busy&&!rolling){setMsg('');placeAll(n)}}},n.join(' · ')+'　'+fname(r.h)+' '+r.h.yao[r.mv.pos-1].label))});
+}
+/* 手機輸入法會在送出後把剛剛的數字再填回來（組字緩衝區沒清掉），
+   所以送出時先結束組字再清空，並把「整串剛送出的數」或「它當前綴」的輸入當成殘留丟掉。 */
+let composing=false,lastSub='',prevLen=0;
+inp.addEventListener('compositionstart',()=>{composing=true});
+inp.addEventListener('compositionend',()=>{composing=false});
+function clearBox(n){lastSub=String(n);
+ if(composing){inp.blur();inp.value='';inp.focus();composing=false}else inp.value='';
+ prevLen=0;
+}
+function cleanInput(){
+ let v=inp.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\D/g,'');
+ if(lastSub){
+  if(v.length>3&&v.startsWith(lastSub))v=v.slice(lastSub.length);       // 殘留＋新打的字
+  else if(v===lastSub&&prevLen===0&&inp.value.length>=3)v='';          // 整串被填回
+ }
+ v=v.slice(0,3);if(inp.value!==v)inp.value=v;prevLen=v.length;return v;
+}
+inp.addEventListener('input',()=>{if(rolling)return;cleanInput();inp.classList.remove('err');
+ if(inp.value.length===3){if(parseNum(inp.value)!=null)submit();else{inp.classList.add('err');setMsg('請輸入 100 到 999 之間的三位數。')}}else setMsg('')});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!rolling)submit()}});
+$('undo').addEventListener('click',()=>{if(busy||rolling||!nums.length||nums.length===3)return;const k=nums.length-1;nums.pop();setSlot(k,null);prompt();waitPanel();inp.focus()});
+// 隨機三數：依序產生三個 100–999 的數，一個一個填入並落位（測試用）
+let rolling=false;
+const pause=ms=>new Promise(r=>setTimeout(r,still()?0:ms));
+$('rand').addEventListener('click',async()=>{
+ if(busy||rolling||!D)return;rolling=true;$('rand').disabled=true;setMsg('');
+ if(nums.length){nums=[];last=null;[0,1,2].forEach(k=>setSlot(k,null));prompt();waitPanel()}
+ for(let i=0;i<3;i++){
+  inp.value=String(100+Math.floor(Math.random()*900));inp.classList.remove('err');
+  await pause(350);
+  await new Promise(r=>{if(!submit(r))r()});
+  await pause(150);
+ }
+ rolling=false;$('rand').disabled=false;
+});
+$('clear').addEventListener('click',()=>{if(busy||rolling)return;nums=[];last=null;[0,1,2].forEach(k=>setSlot(k,null));inp.value='';setMsg('');prompt();waitPanel();inp.focus()});
+
+/* ---------- 卦序歌 ---------- */
+let openBtn=null,openPanel=null;
+function renderSong(){
+ const toks=tokenizeSong(D.hexagrams.map(g=>g.name)),box=$('verses');box.replaceChildren();
+ toks.forEach((line,i)=>{
+  if(i===0)box.append(h('h3',{},'上經三十卦'));if(i===3)box.append(h('h3',{},'下經三十四卦'));
+  const p=h('p',{class:'verse'});
+  line.forEach(t=>{if(typeof t==='string'){p.append(h('span',{},t));return}
+   const g=D.hexagrams[t.n-1];
+   p.append(h('button',{class:'nm-btn',type:'button','aria-expanded':'false','aria-label':'第'+cnum(g.number)+'卦 '+fname(g),onclick:e=>toggle(e.currentTarget,g,p)},g.name))});
+  box.append(p);
+ });
+}
+function closeOpen(){if(openBtn)openBtn.setAttribute('aria-expanded','false');if(openPanel)openPanel.remove();openBtn=openPanel=null}
+function toggle(btn,g,p){
+ if(openBtn===btn){closeOpen();return}
+ closeOpen();openBtn=btn;btn.setAttribute('aria-expanded','true');
+ openPanel=h('section',{class:'gd','aria-label':fname(g)},
+  h('div',{class:'hd'},mini(g.lines,null),h('div',{class:'nm'},fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g))),
+   h('button',{class:'x',type:'button',onclick:()=>{const b=openBtn;closeOpen();b&&b.focus()}},'收起')),
+  infoView(g,null,songState,null));
+ p.after(openPanel);
+ openPanel.scrollIntoView({behavior:still()?'auto':'smooth',block:'nearest'});
+}
+
+/* ---------- 八卦取象歌（周易本義卷首） ---------- */
+const QX=[['乾','三連'],['坤','六斷'],['震','仰盂'],['艮','覆碗'],['離','中虛'],['坎','中滿'],['兌','上缺'],['巽','下斷']];
+function triFig(lines){const f=h('div',{class:'tg','aria-hidden':'true'});
+ for(let p=3;p>=1;p--){const i=h('i');if(lines[p-1]==='1')i.append(h('b'));else i.append(h('b'),h('b'));f.append(i)}return f}
+function renderQx(){const box=$('qx');box.replaceChildren();
+ QX.forEach(([n,w])=>{const T=D.trigrams.find(t=>t.name===n);
+  box.append(h('div',{class:'it'},triFig(T.lines),h('div',{class:'ph'},n+w,h('small',{},T.name+' '+T.symbol+' '+T.image))))})}
+
+/* ---------- 頁面切換 ---------- */
+function route(){const pg=({'#song':'song','#xiang':'xiang','#src':'src'})[location.hash]||'cast';
+ $('cast-top').hidden=pg!=='cast';$('cast-main').hidden=pg!=='cast';$('song').hidden=pg!=='song';$('xsong').hidden=pg!=='xiang';$('srcpage').hidden=pg!=='src';
+ for(const k of ['cast','xiang','song'])$('nav-'+k).setAttribute('aria-current',pg===k?'page':'false');
+ if(pg==='src'){loadSrc();window.scrollTo(0,0)}
+}
+/* ---------- 資料來源頁：內容在 sources.json（由 tools/build_sources.py 從校對報告產生），第一次打開才載入 ---------- */
+let srcLoaded=false;
+function srcTable(t){return h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},...t.headers.map(x=>h('th',{scope:'col'},x)))),
+ h('tbody',{},...t.rows.map(r=>h('tr',{},...r.map(c=>h('td',{},c)))))))}
+function srcH(title,n){return h('h3',{},title,n!=null?h('span',{class:'cnt'},'　'+n+' 處'):'')}
+function renderSrc(d){const b=$('srcbody');b.replaceChildren(
+ srcH('一、每種內容的出處'),
+ h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
+  h('tbody',{},...d.sources.map(x=>h('tr',{},h('td',{},x.what),h('td',{},x.base),h('td',{},x.check||'—'),
+   h('td',{},...x.links.flatMap((l,i)=>[i?h('br'):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.name)]))))))),
+ h('p',{class:'note'},'經文和王弼注的電子文字取自漢籍リポジトリ（Kanseki Repository）。'),
+ srcH('二、比對時參考的版本'),
+ h('ul',{},...d.compare.map(([a,c])=>h('li',{},h('b',{},a),'：'+c))),
+ srcH('三、用字原則'),
+ h('ul',{},...d.principles.map(x=>h('li',{},x))),
+ srcH('四、經文改過的字',d.jing_changes.rows.length),
+ h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes),
+ h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept)),
+ srcH('五、王弼注改過的字',d.zhu_fixed.rows.length),
+ h('p',{class:'note'},'四部叢刊電子本的錄入錯字，改用四庫本的寫法。'),srcTable(d.zhu_fixed),
+ h('ul',{},...d.zhu_missing.map(x=>h('li',{},x))),
+ srcH('六、王弼注兩種都讀得通、維持底本的地方',d.zhu_pending.rows.length),
+ h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending),
+ srcH('七、注文裡的「〓」'),
+ h('p',{},d.gaiji_note),
+ h('ul',{},...d.gaiji.map(x=>h('li',{},h('b',{},x.where),'：'+x.text+'。'+x.why))),
+ srcH('八、沒有收錄或沒能比對的'),
+ h('ul',{},...d.limits.map(x=>h('li',{},x))),
+ hasBh?srcH('九、AI 白話翻譯'):null,
+ hasBh?h('p',{},'白話翻譯由 AI 依經文和王弼注寫成，沒有經過學者審訂，可能有錯或過度解讀，只是幫助讀懂原文的參考。引用和背誦請以原文為準；可以用「白話翻譯」開關隱藏。'):null,
+ srcH(hasBh?'十、字型':'九、字型'),
+ h('p',{},'罕用字用 Jigmo 字型顯示：作者神地康一，以 CC0（公共領域）釋出，字形資料來自 GlyphWiki。一般文字用 Google Fonts 的 Noto Serif TC。'),
+ h('details',{},h('summary',{},'通行字形和王弼本刻本字形對照'),h('p',{class:'note'},'每組左邊是網站顯示的通行字形，右邊是刻本原本的寫法。'),h('p',{},d.variants)),
+ h('p',{class:'note'},'以上整理於 '+d.updated+'。'))}
+function loadSrc(){if(srcLoaded)return;srcLoaded=true;
+ fetch('sources.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(renderSrc)
+ .catch(()=>{srcLoaded=false;$('srcbody').replaceChildren(h('p',{},'資料來源暫時載入不了，請稍後再試。'))})}
+window.addEventListener('hashchange',route);route();
+
+mainState.tab=({tuan:'gua',xiang:'yao'})[store.get('szg-tab','gua')]||store.get('szg-tab','gua');
+prompt();
+applyZhu();
+// 感謝名單：存在 thanks.json（格式見 README），第一次點開才載入
+let thxLoaded=false;
+$('thanks').addEventListener('toggle',()=>{if(!$('thanks').open||thxLoaded)return;thxLoaded=true;
+ fetch('thanks.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(list=>{
+  const box=$('thx');
+  if(!Array.isArray(list)||!list.length){box.replaceChildren(h('p',{},'目前還沒有，歡迎用「回報錯誤」表單告訴我。'));return}
+  box.replaceChildren(h('p',{},'謝謝以下幫忙回報錯誤的朋友：'),h('ul',{},...list.map(x=>typeof x==='string'?h('li',{},h('b',{},x)):h('li',{},h('b',{},x.name||''),x.note?'　'+x.note:''))));
+ }).catch(()=>{thxLoaded=false;$('thx').replaceChildren(h('p',{},'名單暫時載入不了，請稍後再試。'))})});
+fetch('iching.json',{cache:'no-cache'})  // 每次向伺服器確認有沒有新版（沒變只回 304，很快），之後修正 JSON 也會馬上看到
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ D=d;d.trigrams.forEach(t=>TRI[t.name]=t);
+ hasBh=/_bh"/.test(JSON.stringify(d.hexagrams[0]))||d.hexagrams.some(g=>g.gua_ci_bh);
+ renderSong();renderQx();renderHist();
+ const n=store.get('szg-last',null);
+ if(Array.isArray(n)&&n.length===3&&n.every(x=>parseNum(x)!=null))placeAll(n);
+ else{placeAll([537,682,123]);setMsg('這是範例。輸入你的第一個數，就會重新起卦。',true)}
+}).catch(e=>{$('gua').replaceChildren(h('p',{class:'wait'},'卦象資料載入失敗，請重新整理頁面。'))});
+}
+</script>
+</body>
+</html>
