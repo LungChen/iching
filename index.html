@@ -216,9 +216,10 @@ footer #thx li b{color:var(--ink);font-weight:700}
 .srcp td.nw,.srcp th.nw{white-space:nowrap}
 .srcp table.srcstack{min-width:0}
 .srcp table.wide{min-width:600px}
+.srcp table.zfx{min-width:780px}
 .srcp table.srcstack td:first-child{white-space:normal;width:22%;font-weight:700}
 @media(max-width:760px){.srcp table.srcstack thead{display:none}.srcp table.srcstack tr{display:block;border-bottom:1px solid var(--rule);padding:12px 0}.srcp table.srcstack td,.srcp table.srcstack td:first-child{display:block;border:0;padding:2px 0;width:auto}.srcp table.srcstack td[data-label]::before{content:attr(data-label) '：';color:var(--mute);font-weight:700;font-size:14px}}
-.srcp .cnt{color:var(--mute);font-weight:400;font-size:15px}
+.srcp .cnt{color:var(--mute);font-weight:400;font-size:15px;white-space:nowrap}
 .srcp details{margin-top:18px}
 .srcp .note{margin-top:6px}
 </style>
@@ -538,9 +539,9 @@ function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes,[3],'wide'),
  h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept,[2])),
  srcH('五、王弼注改過的字',d.zhu_fixed.rows.length),
- h('p',{class:'note'},'四部叢刊電子本的錄入錯字、讀不通的地方，以及兩種都讀得通但其他古書引文支持四庫本的地方，改用四庫本的寫法。'),srcTable(d.zhu_fixed),
+ h('p',{class:'note'},'四部叢刊電子本的錄入錯字、讀不通的地方，以及兩種都讀得通但其他古書引文支持四庫本的地方，改用四庫本的寫法。'),srcTable(d.zhu_fixed,[1,2],'zfx'),
  h('ul',{},...d.zhu_missing.map(x=>h('li',{},x))),
- srcH('六、王弼注兩種都讀得通、維持底本的地方',d.zhu_pending.rows.length),
+ srcH('六、王弼注維持底本的地方',d.zhu_pending.rows.length),
  h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending,[1,2]),
  srcH('七、注文裡的「〓」'),
  h('p',{},d.gaiji_note),
