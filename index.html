@@ -395,9 +395,11 @@ function slotText(k,n){
   return[h('small',{},(k===0?'下卦':'上卦')+' · ÷ 8 '+(t.r?'餘 '+t.r:'整除')),h('b',{},tri(T))]}
  const m=movingOf(n);return[h('small',{},'動爻 · ÷ 6 '+(m.r?'餘 '+m.r:'整除')),h('b',{},'第'+cnum(m.pos)+'爻')];
 }
-function setSlot(k,n){const s=$('s'+k),v=$('v'+k);
+// 三個數都填完才顯示下卦、上卦、動爻的算法，填到一半只放數字
+function setSlot(k,n,show=true){const s=$('s'+k),v=$('v'+k);
  if(n==null){s.textContent='';s.classList.remove('in');v.replaceChildren();v.classList.remove('in');return}
- s.textContent=n;v.replaceChildren(...slotText(k,n));s.classList.add('in');v.classList.add('in');
+ s.textContent=n;s.classList.add('in');
+ if(show){v.replaceChildren(...slotText(k,n));v.classList.add('in')}else{v.replaceChildren();v.classList.remove('in')}
 }
 function prompt(){const i=Math.min(nums.length,3),[a,b]=PROMPT[i];$('askLab').replaceChildren(h('b',{},a),'　'+b);
  [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k<nums.length));
@@ -421,7 +423,7 @@ function submit(onLand){
  if(n==null){inp.classList.add('err');setMsg(inp.value?'請輸入 100 到 999 之間的三位數。':'請先輸入一個三位數。');return false}
  if(nums.length===3){nums=[];[0,1,2].forEach(k=>setSlot(k,null));last=null;waitPanel()}
  setMsg('');const k=nums.length;busy=true;clearBox(n);
- fly(n,k,()=>{nums.push(n);setSlot(k,n);busy=false;prompt();
+ fly(n,k,()=>{nums.push(n);if(nums.length===3)[0,1,2].forEach(j=>setSlot(j,nums[j]));else setSlot(k,n,false);busy=false;prompt();
   if(nums.length===3)finish(true);else waitPanel();
   onLand&&onLand();
   // 動畫期間已經打好下一個數：落位後接著送出
