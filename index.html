@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>易經</title>
+<title>易經數字卦速查｜卦辭、爻辭、彖傳、象傳與白話翻譯</title>
+<meta name="description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳、王弼注與白話翻譯，並看動爻與變卦。">
+<link rel="canonical" href="https://lungchen.github.io/iching/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="易經">
+<meta property="og:title" content="易經數字卦速查｜卦辭、爻辭、彖傳、象傳與白話翻譯">
+<meta property="og:description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳、王弼注與白話翻譯，並看動爻與變卦。">
+<meta property="og:url" content="https://lungchen.github.io/iching/">
+<meta property="og:image" content="https://lungchen.github.io/iching/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="易經 數字卦速查：山水蒙卦象，第五爻為動爻">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="數字卦查詢工具：在一個輸入框依序輸入三個三位數（或按隨機三數自動產生），數字會以動畫移到下、中、上三個位置，前兩個除以八得下卦與上卦，第三個除以六得動爻，結果畫出六爻卦象並可切換卦辭、爻辭、彖傳、象傳、說卦傳與變卦。另有六十四卦卦名次序歌頁，點卦名展開該卦經傳。像一本可互動的易經速查手冊，又稱梅花易數、報數起卦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +103,8 @@ button{font:inherit;font-size:16px;cursor:pointer}
 .ln{height:22px;display:flex;gap:16%}
 .ln i{flex:1;background:var(--yao);border-radius:2px}
 .ln.mv i{background:var(--bandred)}
-.gap{height:10px}
+/* 上下卦分界：第四爻那一列多 8px，爻距 12px＋8px＝20px；左邊爻線和右邊動爻標記用同一個 class，位置一定對齊 */
+.lines .cut,.side .cut{margin-bottom:8px}
 .lab{font-size:14px;color:var(--bandmute);line-height:1.3;text-align:center}
 .lab b{display:block;font-size:22px;color:var(--bandink)}
 .mark{font-size:14px;color:var(--bandred);font-weight:700;white-space:nowrap}
@@ -183,7 +197,15 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .gd .hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .gd .hd .nm{font-size:32px;font-weight:900;line-height:1.1}
 .gd .hd .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
-.gd .x{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+/* 展開卦右上：上一卦｜下一卦 連成一顆膠囊，旁邊是收起 */
+.gd .ctl{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pgs{display:flex;border:1px solid var(--rule);border-radius:22px;overflow:hidden;background:var(--bg)}
+.pg{min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:15px;white-space:nowrap}
+.pg+.pg{border-left:1px solid var(--rule)}
+.pg:disabled{color:var(--mute);opacity:.45;cursor:default}
+.pg:not(:disabled):hover{background:var(--panel)}
+.pg:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.gd .x{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
 .gd .x:focus-visible{outline:3px solid var(--red)}
 .gd .tabs{margin-top:12px}
 @media(max-width:420px){.tabs{gap:2px}.tab{flex:1 0 auto;padding:0 8px;font-size:16px}}
@@ -320,8 +342,8 @@ const PROMPT=[['第一個數','放在最下面，得下卦'],['第二個數','�
 function lineRow(bit,mv){const r=h('div',{class:'ln'+(mv?' mv':'')});if(bit==='1')r.append(h('i'));else r.append(h('i'),h('i'));return r}
 function figure(res){
  const {h:g,mv,upper,lower}=res;const L=h('div',{class:'lines'}),S=h('div',{class:'side'});
- for(let p=6;p>=1;p--){L.append(lineRow(g.lines[p-1],p===mv.pos));if(p===4)L.append(h('div',{class:'gap'}));
-  S.append(h('div',{},p===mv.pos?h('span',{class:'mark'},'← 動'):''));if(p===4)S.append(h('div',{class:'gap'}))}
+ for(let p=6;p>=1;p--){const r=lineRow(g.lines[p-1],p===mv.pos),d=h('div',{},p===mv.pos?h('span',{class:'mark'},'← 動'):'');
+  if(p===4){r.classList.add('cut');d.classList.add('cut')}L.append(r);S.append(d)}
  const labs=h('div',{style:'display:grid;gap:12px;align-self:stretch;align-content:space-around'},
   h('div',{class:'lab'},'上卦',h('b',{},upper.name+' '+upper.symbol),upper.image),
   h('div',{class:'lab'},'下卦',h('b',{},lower.name+' '+lower.symbol),lower.image));
@@ -484,7 +506,7 @@ $('rand').addEventListener('click',async()=>{
 $('clear').addEventListener('click',()=>{if(busy||rolling)return;nums=[];last=null;[0,1,2].forEach(k=>setSlot(k,null));inp.value='';setMsg('');prompt();waitPanel();inp.focus()});
 
 /* ---------- 卦序歌 ---------- */
-let openBtn=null,openPanel=null;
+let openBtn=null,openPanel=null;const songBtns={};
 function renderSong(){
  const toks=tokenizeSong(D.hexagrams.map(g=>g.name)),box=$('verses');box.replaceChildren();
  toks.forEach((line,i)=>{
@@ -492,20 +514,38 @@ function renderSong(){
   const p=h('p',{class:'verse'});
   line.forEach(t=>{if(typeof t==='string'){p.append(h('span',{},t));return}
    const g=D.hexagrams[t.n-1];
-   p.append(h('button',{class:'nm-btn',type:'button','aria-expanded':'false','aria-label':'第'+cnum(g.number)+'卦 '+fname(g),onclick:e=>toggle(e.currentTarget,g,p)},g.name))});
+   const b=h('button',{class:'nm-btn',type:'button','aria-expanded':'false','aria-label':'第'+cnum(g.number)+'卦 '+fname(g),onclick:e=>toggle(e.currentTarget,g,p)},g.name);songBtns[g.number]={b,g,p};p.append(b)});
   box.append(p);
  });
 }
 function closeOpen(){if(openBtn)openBtn.setAttribute('aria-expanded','false');if(openPanel)openPanel.remove();openBtn=openPanel=null}
-function toggle(btn,g,p){
+// 展開時的捲動規則（每次都一樣）：
+// 點卦名：被點的那一句留在原本的螢幕位置，不因上面收起的卦而跳動；若展開的內容開頭會落到畫面外，才把那一句捲到畫面頂端。
+// 按上一卦、下一卦：一律把那一卦所在的句子捲到畫面頂端。
+function toggle(btn,g,p,jump=false){
  if(openBtn===btn){closeOpen();return}
+ const before=p.getBoundingClientRect().top;
  closeOpen();openBtn=btn;btn.setAttribute('aria-expanded','true');
+ const x=h('button',{class:'x',type:'button',onclick:()=>{const b=openBtn;closeOpen();b&&b.focus()}},'收起');
  openPanel=h('section',{class:'gd','aria-label':fname(g)},
   h('div',{class:'hd'},mini(g.lines,null),h('div',{class:'nm'},fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g))),
-   h('button',{class:'x',type:'button',onclick:()=>{const b=openBtn;closeOpen();b&&b.focus()}},'收起')),
+   h('div',{class:'ctl'},pager(g.number),x)),
   infoView(g,null,songState,null));
  p.after(openPanel);
- openPanel.scrollIntoView({behavior:still()?'auto':'smooth',block:'nearest'});
+ const now=p.getBoundingClientRect().top;
+ if(!jump){window.scrollBy(0,now-before);
+  if(openPanel.getBoundingClientRect().top>innerHeight-160)jump=true}
+ if(jump)window.scrollTo({top:scrollY+p.getBoundingClientRect().top-12,behavior:still()?'auto':'smooth'});
+}
+// 展開的卦下方：上一卦、下一卦（第一卦沒有上一卦，第六十四卦沒有下一卦）
+function pager(n){
+ const go=(m,lab,arrow,cls)=>{const t=songBtns[m];
+  const b=h('button',{class:'pg '+cls,type:'button','aria-label':lab+(t?'：'+fname(t.g):''),title:t?lab+'：'+fname(t.g):lab},
+   cls==='prev'?arrow+' ':'',lab,cls==='next'?' '+arrow:'');
+  if(!t){b.disabled=true;return b}
+  b.addEventListener('click',()=>{toggle(t.b,t.g,t.p,true);openPanel.querySelector('.pg.'+cls+':not(:disabled)')?.focus({preventScroll:true})});
+  return b};
+ return h('div',{class:'pgs',role:'group','aria-label':'換卦'},go(n-1,'上一卦','‹','prev'),go(n+1,'下一卦','›','next'));
 }
 
 /* ---------- 八卦取象歌（周易本義卷首） ---------- */
