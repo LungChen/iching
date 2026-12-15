@@ -295,9 +295,9 @@ footer #thx li b{color:var(--ink);font-weight:700}
 </main>
 <footer class="band">
  <div class="wrap">
-  <p class="notice"><b>聲明</b>本站是個人學習《易經》的筆記與工具，內容僅供學習與參考。起卦結果不是預言，也不構成任何建議，可以當作反省自己的參考，但請不要過度迷信。健康、財務、法律等重要決定，請依自己的判斷並請教相關專業人士。</p>
-  <p>先天八卦數：乾一、兌二、離三、震四、巽五、坎六、艮七、坤八；除以 8 整除當坤，除以 6 整除當第六爻。</p>
-  <p>經文依王弼注本（四部叢刊影宋本）逐字校對，顯示時改用通行字形，「无」不改作「無」。白話翻譯由 AI 撰寫，僅供參考。</p>
+  <p class="notice" id="notice"><b>聲明</b>本站是個人學習《易經》的筆記與工具，內容僅供學習與參考。起卦結果不是預言，也不構成任何建議，可以當作反省自己的參考，但請不要過度迷信。健康、財務、法律等重要決定，請依自己的判斷並請教相關專業人士。</p>
+  <p id="castnote">先天八卦數：乾一、兌二、離三、震四、巽五、坎六、艮七、坤八；除以 8 整除當坤，除以 6 整除當第六爻。</p>
+  <p id="textnote">經文依王弼注本（四部叢刊影宋本）逐字校對，顯示時改用通行字形，「无」不改作「無」。白話翻譯由 AI 撰寫，僅供參考。</p>
   <p class="report"><a href="#src">資料來源</a>　<a href="https://docs.google.com/forms/d/e/1FAIpQLSdqu4p1MsXMX7WUd1jjoHbpCiLejLln6AEHyGv_MBJ1W9J-ow/viewform" target="_blank" rel="noopener noreferrer">回報錯誤</a></p>
   <p>想知道經文出處或改過哪些字，請看「資料來源」；看到錯字或問題，歡迎用「回報錯誤」表單告訴我。</p>
   <details class="thanks" id="thanks"><summary>感謝名單</summary><div id="thx"><p>載入中…</p></div></details>
@@ -561,7 +561,7 @@ function renderQx(){const box=$('qx');box.replaceChildren();
 
 /* ---------- 頁面切換 ---------- */
 function route(){const pg=({'#song':'song','#xiang':'xiang','#src':'src'})[location.hash]||'cast';
- $('cast-top').hidden=pg!=='cast';$('cast-main').hidden=pg!=='cast';$('song').hidden=pg!=='song';$('xsong').hidden=pg!=='xiang';$('srcpage').hidden=pg!=='src';
+ $('cast-top').hidden=pg!=='cast';$('cast-main').hidden=pg!=='cast';$('song').hidden=pg!=='song';$('xsong').hidden=pg!=='xiang';$('srcpage').hidden=pg!=='src';$('castnote').hidden=pg!=='cast';$('notice').hidden=pg!=='cast';$('textnote').hidden=pg==='xiang';
  for(const k of ['cast','xiang','song'])$('nav-'+k).setAttribute('aria-current',pg===k?'page':'false');
  if(pg==='src'){loadSrc();window.scrollTo(0,0)}
 }
