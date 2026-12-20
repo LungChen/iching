@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="易經 數字卦速查：山水蒙卦象，第五爻為動爻">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="數字卦查詢工具：在一個輸入框依序輸入三個三位數（或按隨機三數自動產生），數字會以動畫移到下、中、上三個位置，前兩個除以八得下卦與上卦，第三個除以六得動爻，結果畫出六爻卦象並可切換卦辭、爻辭、彖傳、象傳、說卦傳與變卦。另有六十四卦卦名次序歌頁，點卦名展開該卦經傳。像一本可互動的易經速查手冊，又稱梅花易數、報數起卦。">
+<meta name="claude:search" content="數字卦查詢工具：在一個輸入框依序輸入三個三位數（或按隨機三數自動產生），數字會以動畫移到下、中、上三個位置，前兩個除以八得下卦與上卦，第三個除以六得動爻，結果畫出六爻卦象並可切換卦辭、爻辭、彖傳、象傳、說卦傳與變卦。另有六十四卦卦名次序歌頁，點卦名展開該卦經傳，每一卦也有自己的完整頁面。像一本可互動的易經速查手冊，又稱梅花易數、報數起卦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&display=swap">
@@ -116,6 +116,9 @@ button{font:inherit;font-size:16px;cursor:pointer}
 .name .full{font-size:16px;color:var(--bandmute)}
 .dong{max-width:30em;text-align:center;font-size:17px;line-height:1.6;border-top:1px solid #333;padding-top:10px;margin:4px 0 0}
 .dong span{color:var(--bandred);font-weight:700;margin-right:.5em}
+.glink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #5a5b5e;color:var(--bandink);text-decoration:none;font-size:16px;font-weight:700}
+.glink:hover{border-color:var(--bandred)}
+.glink:focus-visible{outline:3px solid var(--bandred);outline-offset:2px}
 main .wrap{max-width:860px}
 .empty{color:var(--mute)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--rule);scrollbar-width:thin}
@@ -198,6 +201,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .gd .hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .gd .hd .nm{font-size:32px;font-weight:900;line-height:1.1}
 .gd .hd .nm small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.gd .hd .nm a{display:inline-block;margin-top:4px;font-size:15px;font-weight:700;color:var(--red);text-decoration:none;border-bottom:1px solid currentColor;line-height:1.5}
+.gd .hd .nm a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* 展開卦右上：上一卦｜下一卦 連成一顆膠囊，旁邊是收起 */
 .gd .ctl{margin-left:auto;display:flex;gap:8px;align-items:center}
 .pgs{display:flex;border:1px solid var(--rule);border-radius:22px;overflow:hidden;background:var(--bg)}
@@ -371,6 +376,8 @@ const tri=t=>t.name+' '+t.symbol+' '+t.image;
 const NAME_OVERRIDE={};
 const fname=g=>NAME_OVERRIDE[g.number]||g.full_name;
 const updown=g=>'上'+g.upper+'下'+g.lower;
+// 每卦自己的完整頁面（由 tools/build_gua.py 從 iching.json 產生）
+const guaUrl=g=>'gua/'+String(g.number).padStart(2,'0')+'.html';
 const PROMPT=[['第一個數','放在最下面，得下卦'],['第二個數','放在中間，得上卦'],['第三個數','放在最上面，得動爻'],['再起一卦','輸入新的第一個數']];
 
 /* ---------- 卦象圖 ---------- */
@@ -494,7 +501,8 @@ function finish(save){
  const g=last.h,y=g.yao[last.mv.pos-1];
  $('gua').replaceChildren(
   h('div',{class:'name'},h('span',{class:'big'},fname(g)),h('span',{class:'full'},'第'+cnum(g.number)+'卦 '+g.name+' · '+updown(g))),
-  figure(last),h('p',{class:'dong'},h('span',{},'動爻 '+y.label),y.text));
+  figure(last),h('p',{class:'dong'},h('span',{},'動爻 '+y.label),y.text),
+  h('a',{class:'glink',href:guaUrl(g)},'看'+fname(g)+'的完整頁面 ›'));
  $('cast-main').replaceChildren(infoView(g,last.mv.pos,mainState,last,k=>store.set('szg-tab',k)));
 }
 function placeAll(n){nums=n.slice();[0,1,2].forEach(k=>setSlot(k,nums[k]));prompt();finish(false)}
@@ -563,7 +571,7 @@ function toggle(btn,g,p,jump=false){
  closeOpen();openBtn=btn;btn.setAttribute('aria-expanded','true');
  const x=h('button',{class:'x',type:'button',onclick:()=>{const b=openBtn;closeOpen();b&&b.focus()}},'收起');
  openPanel=h('section',{class:'gd','aria-label':fname(g)},
-  h('div',{class:'hd'},mini(g.lines,null),h('div',{class:'nm'},fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g))),
+  h('div',{class:'hd'},mini(g.lines,null),h('div',{class:'nm'},fname(g),h('small',{},'第'+cnum(g.number)+'卦 · '+updown(g)),h('a',{href:guaUrl(g)},'完整頁面 ›')),
    h('div',{class:'ctl'},pager(g.number),x)),
   infoView(g,null,songState,null));
  p.after(openPanel);
