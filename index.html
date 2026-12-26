@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>易經數字卦速查｜卦辭、爻辭、彖傳、象傳與白話翻譯</title>
-<meta name="description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳、王弼注與白話翻譯，並看動爻與變卦。">
+<meta name="description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳與白話翻譯，並看動爻與變卦。">
 <link rel="canonical" href="https://lungchen.github.io/iching/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="易經">
 <meta property="og:title" content="易經數字卦速查｜卦辭、爻辭、彖傳、象傳與白話翻譯">
-<meta property="og:description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳、王弼注與白話翻譯，並看動爻與變卦。">
+<meta property="og:description" content="輸入三個數字起數字卦，查六十四卦的卦辭、爻辭、彖傳、象傳、說卦傳與白話翻譯，並看動爻與變卦。">
 <meta property="og:url" content="https://lungchen.github.io/iching/">
 <meta property="og:image" content="https://lungchen.github.io/iching/og.png">
 <meta property="og:image:width" content="1200">
@@ -395,9 +395,10 @@ function mini(lines,pos){const m=h('div',{class:'mini','aria-hidden':'true'});fo
 
 /* ---------- 經傳分頁（起卦結果與卦序歌共用） ---------- */
 function yaoBar(yang){return h('span',{class:'yb','aria-hidden':'true'},yang?h('b'):[h('b'),h('b')])}
-/* 王弼注：經文照片段切開，每段後面接注文（可用開關整個隱藏）。片段接起來一定等於原經文，沒有注就照原文顯示。 */
+/* 王弼注：資料裡仍保留（*_zhu 欄位），網站目前不顯示（2026-12-24 編者決定拿掉）。要恢復就把 SHOW_ZHU 改回 true。 */
+const SHOW_ZHU=false;
 function zt(text,segs){
- if(!segs||!segs.length||segs.map(x=>x.jing).join('')!==text)return[text];
+ if(!SHOW_ZHU||!segs||!segs.length||segs.map(x=>x.jing).join('')!==text)return[text];
  const out=[];segs.forEach(x=>{out.push(x.jing);if(x.zhu)out.push(h('span',{class:'zhu'},h('i',{},'注'),x.zhu))});return out}
 function yaoText(y,on){return h('div',{},h('div',{},...zt(y.text,y.text_zhu),on?h('span',{class:'tag'},'動爻'):''),h('div',{class:'xx'},'象曰：',...zt(y.xiao_xiang,y.xiao_xiang_zhu)),bh(y.text_bh,y.xiao_xiang_bh))}
 /* 顯示開關：王弼注、AI 白話翻譯。選擇記在 localStorage，所有開關同步 */
@@ -450,7 +451,7 @@ function infoView(g,pos,state,res,onTab){
  function draw(){bar.replaceChildren(...list.map(([k,lab])=>h('button',{class:'tab',role:'tab',type:'button',id:id+'-'+k,'aria-selected':String(k===state.tab),
    onclick:()=>{state.tab=k;onTab&&onTab(k);draw()}},lab)));
   pane.replaceChildren(...paneContent(g,pos,state.tab,res).filter(Boolean));pane.setAttribute('aria-labelledby',id+'-'+state.tab)}
- draw();return h('div',{},bar,h('div',{class:'zrow'},zhuSwitch(),hasBh?swButton('bh'):null),pane);
+ draw();return h('div',{},bar,h('div',{class:'zrow'},SHOW_ZHU?zhuSwitch():null,hasBh?swButton('bh'):null),pane);
 }
 
 /* ---------- 起卦：一個輸入框，數字飛到下、中、上 ---------- */
@@ -642,16 +643,17 @@ function srcH(title,n){return h('h3',{},title,n!=null?h('span',{class:'cnt'},'�
 function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  srcH('一、每種內容的出處'),
  h('div',{class:'tw'},h('table',{class:'srcstack'},h('thead',{},h('tr',{},h('th',{scope:'col'},'內容'),h('th',{scope:'col'},'依據'),h('th',{scope:'col'},'比對'),h('th',{scope:'col'},'連結'))),
-  h('tbody',{},...d.sources.map(x=>h('tr',{},h('td',{},x.what),h('td',{'data-label':'依據'},x.base),h('td',{'data-label':'比對'},x.check||'—'),
+  h('tbody',{},...d.sources.filter(x=>SHOW_ZHU||x.what!=='王弼注').map(x=>h('tr',{},h('td',{},x.what),h('td',{'data-label':'依據'},x.base),h('td',{'data-label':'比對'},x.check||'—'),
    h('td',{'data-label':'連結'},...x.links.flatMap((l,i)=>[i?h('br'):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.name)]))))))),
- h('p',{class:'note'},'經文和王弼注的電子文字取自漢籍リポジトリ（Kanseki Repository）。'),
+ h('p',{class:'note'},(SHOW_ZHU?'經文和王弼注':'經文')+'的電子文字取自漢籍リポジトリ（Kanseki Repository）。'),
  srcH('二、比對時參考的版本'),
  h('ul',{},...d.compare.map(([a,c])=>h('li',{},h('b',{},a),'：'+c))),
  srcH('三、用字原則'),
- h('ul',{},...d.principles.map(x=>h('li',{},x))),
+ h('ul',{},...d.principles.map(x=>h('li',{},SHOW_ZHU?x:x.replace('經文和注文','經文').replace('王弼注不加標點。','')))),
  srcH('四、經文改過的字',d.jing_changes.rows.length),
  h('p',{class:'note'},d.jing_changes.note),srcTable(d.jing_changes,[3],'wide'),
  h('details',{},h('summary',{},'底本和四部叢刊本不同、但照底本保留的地方（'+d.jing_kept.rows.length+' 處）'),srcTable(d.jing_kept,[2])),
+...(SHOW_ZHU?[
  srcH('五、王弼注改過的字',d.zhu_fixed.rows.length),
  h('p',{class:'note'},'四部叢刊電子本的錄入錯字、讀不通的地方，以及兩種都讀得通但其他古書引文支持四庫本的地方，改用四庫本的寫法。'),srcTable(d.zhu_fixed,[1,2],'zfx'),
  h('ul',{},...d.zhu_missing.map(x=>h('li',{},x))),
@@ -659,12 +661,13 @@ function renderSrc(d){const b=$('srcbody');b.replaceChildren(
  h('p',{class:'note'},d.zhu_pending.note),srcTable(d.zhu_pending,[1,2]),
  srcH('七、注文裡的「〓」'),
  h('p',{},d.gaiji_note),
- h('ul',{},...d.gaiji.map(x=>h('li',{},h('b',{},x.where),'：'+x.text+'。'+x.why))),
- srcH('八、沒有收錄或沒能比對的'),
+ h('ul',{},...d.gaiji.map(x=>h('li',{},h('b',{},x.where),'：'+x.text+'。'+x.why)))
+]:[]),
+ srcH(SHOW_ZHU?'八、沒有收錄或沒能比對的':'五、沒有收錄或沒能比對的'),
  h('ul',{},...d.limits.map(x=>h('li',{},x))),
- hasBh?srcH('九、AI 白話翻譯'):null,
+ hasBh?srcH(SHOW_ZHU?'九、AI 白話翻譯':'六、AI 白話翻譯'):null,
  hasBh?h('p',{},'白話翻譯由 AI 依經文和王弼注寫成，沒有經過學者審訂，可能有錯或過度解讀，只是幫助讀懂原文的參考。引用和背誦請以原文為準；可以用「白話翻譯」開關隱藏。'):null,
- srcH(hasBh?'十、字型':'九、字型'),
+ srcH(SHOW_ZHU?(hasBh?'十、字型':'九、字型'):(hasBh?'七、字型':'六、字型')),
  h('p',{},'罕用字用 Jigmo 字型顯示：作者神地康一，以 CC0（公共領域）釋出，字形資料來自 GlyphWiki。一般文字用 Google Fonts 的 Noto Serif TC。'),
  h('details',{},h('summary',{},'通行字形和王弼本刻本字形對照'),h('p',{class:'note'},'每組左邊是網站顯示的通行字形，右邊是刻本原本的寫法。'),h('p',{},d.variants)),
  h('p',{class:'note'},'以上整理於 '+d.updated+'。'))}
